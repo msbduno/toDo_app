@@ -14,9 +14,24 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-# from django.contrib import admin
-from django.urls import path
 
+from django.contrib import admin
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+from todos.views import TodoViewSet
+from notes.views import NoteViewSet
+
+"""Configuration des routes de l'API REST en utilisant DefaultRouter de Django REST Framework."""
+
+"""Initialisation du routeur par défaut."""
+router = DefaultRouter()
+
+"""Enregistrement des ViewSets pour les modèles Todo et Note."""
+router.register(r'todos', TodoViewSet, basename='todo')
+router.register(r'notes', NoteViewSet, basename='note')
+
+"""Définition des URL patterns pour l'administration et l'API."""
 urlpatterns = [
-    #    path('admin/', admin.site.urls),
+    path('admin/', admin.site.urls),
+    path('api/', include(router.urls)),
 ]
