@@ -1,0 +1,347 @@
+{
+  "info": {
+    "name": "TodoList + Notes API",
+    "description": "Collection Postman pour tester l'API Django REST",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Todos",
+      "item": [
+        {
+          "name": "Liste tous les todos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/todos/",
+              "host": ["{{base_url}}"],
+              "path": ["todos", ""]
+            }
+          }
+        },
+        {
+          "name": "Créer un todo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Apprendre Django REST Framework\",\n  \"description\": \"Suivre le tutoriel officiel\",\n  \"status\": \"TODO\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/todos/",
+              "host": ["{{base_url}}"],
+              "path": ["todos", ""]
+            }
+          }
+        },
+        {
+          "name": "Détail d'un todo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/todos/1/",
+              "host": ["{{base_url}}"],
+              "path": ["todos", "1", ""]
+            }
+          }
+        },
+        {
+          "name": "Update todo (complet)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Titre modifié\",\n  \"description\": \"Description mise à jour\",\n  \"status\": \"IN_PROGRESS\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/todos/1/",
+              "host": ["{{base_url}}"],
+              "path": ["todos", "1", ""]
+            }
+          }
+        },
+        {
+          "name": "Update todo (partiel)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"DONE\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/todos/1/",
+              "host": ["{{base_url}}"],
+              "path": ["todos", "1", ""]
+            }
+          }
+        },
+        {
+          "name": "Supprimer un todo",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/todos/1/",
+              "host": ["{{base_url}}"],
+              "path": ["todos", "1", ""]
+            }
+          }
+        },
+        {
+          "name": "Filtrer par statut",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/todos/?status=DONE",
+              "host": ["{{base_url}}"],
+              "path": ["todos", ""],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "DONE"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Rechercher dans les todos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/todos/?search=django",
+              "host": ["{{base_url}}"],
+              "path": ["todos", ""],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "django"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Todos groupés par statut",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/todos/by_status/",
+              "host": ["{{base_url}}"],
+              "path": ["todos", "by_status", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notes",
+      "item": [
+        {
+          "name": "Liste toutes les notes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/notes/",
+              "host": ["{{base_url}}"],
+              "path": ["notes", ""]
+            }
+          }
+        },
+        {
+          "name": "Créer une note (sans todos)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Notes de réunion\",\n  \"content\": \"Points importants à retenir de la réunion\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/notes/",
+              "host": ["{{base_url}}"],
+              "path": ["notes", ""]
+            }
+          }
+        },
+        {
+          "name": "Créer une note (avec todos)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Notes de projet\",\n  \"content\": \"Documentation du projet\",\n  \"todo_ids\": [1, 2, 3]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/notes/",
+              "host": ["{{base_url}}"],
+              "path": ["notes", ""]
+            }
+          }
+        },
+        {
+          "name": "Détail d'une note",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/notes/1/",
+              "host": ["{{base_url}}"],
+              "path": ["notes", "1", ""]
+            }
+          }
+        },
+        {
+          "name": "Update note (avec todos)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Titre modifié\",\n  \"content\": \"Contenu mis à jour\",\n  \"todo_ids\": [1, 2]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/notes/1/",
+              "host": ["{{base_url}}"],
+              "path": ["notes", "1", ""]
+            }
+          }
+        },
+        {
+          "name": "Update note (partiel)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Nouveau contenu\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/notes/1/",
+              "host": ["{{base_url}}"],
+              "path": ["notes", "1", ""]
+            }
+          }
+        },
+        {
+          "name": "Supprimer une note",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/notes/1/",
+              "host": ["{{base_url}}"],
+              "path": ["notes", "1", ""]
+            }
+          }
+        },
+        {
+          "name": "Liste les todos d'une note",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/notes/1/todos/",
+              "host": ["{{base_url}}"],
+              "path": ["notes", "1", "todos", ""]
+            }
+          }
+        },
+        {
+          "name": "Ajouter un todo à une note",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"todo_id\": 3\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/notes/1/add_todo/",
+              "host": ["{{base_url}}"],
+              "path": ["notes", "1", "add_todo", ""]
+            }
+          }
+        },
+        {
+          "name": "Retirer un todo d'une note",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"todo_id\": 2\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/notes/1/remove_todo/",
+              "host": ["{{base_url}}"],
+              "path": ["notes", "1", "remove_todo", ""]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
